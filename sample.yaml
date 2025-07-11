@@ -1,0 +1,30 @@
+- name: Ali Rezaei
+  age: 30
+  city: Tehran
+  salary: 8500000
+  department: Engineering
+  experience: 5
+- name: Sara Mohammadi
+  age: 25
+  city: Shiraz
+  salary: 7200000
+  department: Marketing
+  experience: 3
+- name: Reza Karimi
+  age: 28
+  city: Mashhad
+  salary: 7800000
+  department: Sales
+  experience: 4
+- name: Fatemeh Ahmadi
+  age: 32
+  city: Isfahan
+  salary: 9200000
+  department: Engineering
+  experience: 7
+- name: Mohammad Hosseini
+  age: 27
+  city: Tabriz
+  salary: 6800000
+  department: HR
+  experience: 2 

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+postgres_data/
+.idea/
+.vscode/
+*.sqlite3
+alembic/versions/ 

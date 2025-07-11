@@ -1,0 +1,57 @@
+settings:
+  font_family: "B Nazanin"
+  header_font_size: 18
+  data_font_size: 11
+  rtl: true
+  language: "fa"
+
+data:
+  - name: "علی رضایی"
+    age: 30
+    city: "تهران"
+    salary: 8500000
+    department: "مهندسی"
+    experience: 5
+    position: "توسعه‌دهنده ارشد"
+    education: "کارشناسی ارشد"
+    join_date: "2019-03-15"
+
+  - name: "سارا محمدی"
+    age: 25
+    city: "شیراز"
+    salary: 7200000
+    department: "بازاریابی"
+    experience: 3
+    position: "کارشناس بازاریابی"
+    education: "کارشناسی"
+    join_date: "2021-06-20"
+
+  - name: "رضا کریمی"
+    age: 28
+    city: "مشهد"
+    salary: 7800000
+    department: "فروش"
+    experience: 4
+    position: "مدیر فروش"
+    education: "کارشناسی"
+    join_date: "2020-09-10"
+
+  - name: "فاطمه احمدی"
+    age: 32
+    city: "اصفهان"
+    salary: 9200000
+    department: "مهندسی"
+    experience: 7
+    position: "معمار نرم‌افزار"
+    education: "دکترا"
+    join_date: "2017-01-05"
+
+  - name: "محمد حسینی"
+    age: 27
+    city: "تبریز"
+    salary: 6800000
+    department: "منابع انسانی"
+    experience: 2
+    position: "کارشناس منابع انسانی"
+    education: "کارشناسی"
+    join_date: "2022-02-28" 
