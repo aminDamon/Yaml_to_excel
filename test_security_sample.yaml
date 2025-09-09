@@ -1,0 +1,58 @@
+# فایل نمونه برای تست سیستم‌های امنیتی
+settings:
+  font_family: "B Nazanin"
+  header_font_size: 18
+  data_font_size: 12
+  rtl: true
+  language: "fa"
+
+data:
+  - name: "علی رضایی"
+    age: 30
+    salary: 8500000
+    department: "مهندسی"
+    position: "توسعه‌دهنده"
+    experience: 5
+    city: "تهران"
+    education: "کارشناسی"
+    join_date: "2020-01-15"
+    
+  - name: "فاطمه احمدی"
+    age: 28
+    salary: 7500000
+    department: "فروش"
+    position: "مدیر فروش"
+    experience: 4
+    city: "اصفهان"
+    education: "کارشناسی ارشد"
+    join_date: "2021-03-20"
+    
+  - name: "محمد کریمی"
+    age: 35
+    salary: 12000000
+    department: "مدیریت"
+    position: "مدیر پروژه"
+    experience: 8
+    city: "مشهد"
+    education: "دکتری"
+    join_date: "2018-06-10"
+    
+  - name: "زهرا نوری"
+    age: 26
+    salary: 6500000
+    department: "بازاریابی"
+    position: "متخصص بازاریابی"
+    experience: 3
+    city: "شیراز"
+    education: "کارشناسی"
+    join_date: "2022-02-01"
+    
+  - name: "حسن محمدی"
+    age: 32
+    salary: 9500000
+    department: "مهندسی"
+    position: "معمار سیستم"
+    experience: 6
+    city: "تبریز"
+    education: "کارشناسی ارشد"
+    join_date: "2019-09-15"

@@ -14,4 +14,12 @@ celery
 structlog
 sentry-sdk
 prometheus-client
-prometheus-fastapi-instrumentator 
+prometheus-fastapi-instrumentator
+# New dependencies for security and memory management
+psutil
+PyYAML
+# Dependencies for caching and database pooling
+redis
+sqlalchemy
+asyncpg
+psycopg2-binary 

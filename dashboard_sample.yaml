@@ -1,0 +1,110 @@
+settings:
+  font_family: "Vazirmatn"
+  data_font_size: 12
+  header_font_size: 16
+  rtl: true
+  theme: "blue"
+  theme_gradient: true
+  header_bg_color: "#1976d2"
+  header_text_color: "#ffffff"
+  min_col_width: 12
+  max_col_width: 30
+  min_row_height: 20
+  max_row_height: 60
+
+dashboard: true
+summary: true
+
+sheets:
+  - name: "فروش ماهانه"
+    settings:
+      theme: "green"
+      header_bg_color: "#388e3c"
+      header_text_color: "#fffde7"
+    column_groups:
+      "مشخصات": ["کد", "نام محصول"]
+      "آمار": ["تعداد", "قیمت واحد", "مبلغ کل"]
+      "زمان": ["ماه"]
+    data:
+      - کد: 101
+        نام محصول: "دفتر 100 برگ"
+        تعداد: 120
+        قیمت واحد: 25000
+        مبلغ کل: 3000000
+        ماه: "فروردین"
+      - کد: 102
+        نام محصول: "خودکار آبی"
+        تعداد: 200
+        قیمت واحد: 8000
+        مبلغ کل: 1600000
+        ماه: "فروردین"
+      - کد: 101
+        نام محصول: "دفتر 100 برگ"
+        تعداد: 90
+        قیمت واحد: 25000
+        مبلغ کل: 2250000
+        ماه: "اردیبهشت"
+      - کد: 102
+        نام محصول: "خودکار آبی"
+        تعداد: 150
+        قیمت واحد: 8000
+        مبلغ کل: 1200000
+        ماه: "اردیبهشت"
+    charts:
+      - type: bar
+        title: "مقایسه فروش محصولات"
+        x: "نام محصول"
+        y: "مبلغ کل"
+        style:
+          color: "#388e3c"
+          width: 8
+          height: 5
+          font: "Vazirmatn"
+          fontsize: 14
+          grid: true
+        xlabel: "نام محصول"
+        ylabel: "مبلغ فروش (تومان)"
+        show_values: true
+      - type: pie
+        title: "سهم هر محصول از فروش کل"
+        labels: "نام محصول"
+        values: "مبلغ کل"
+        style:
+          colormap: "Pastel1"
+        autopct: "%.1f%%"
+        legend: true
+
+  - name: "پرسنل"
+    settings:
+      theme: "orange"
+      header_bg_color: "#f57c00"
+      header_text_color: "#212121"
+    data:
+      - نام: "علی رضایی"
+        دپارتمان: "فروش"
+        سن: 32
+        حقوق: 18000000
+      - نام: "مریم احمدی"
+        دپارتمان: "مالی"
+        سن: 29
+        حقوق: 21000000
+      - نام: "سارا محمدی"
+        دپارتمان: "فروش"
+        سن: 41
+        حقوق: 25000000
+      - نام: "حسین کریمی"
+        دپارتمان: "انبار"
+        سن: 36
+        حقوق: 16000000
+    charts:
+      - type: bar
+        title: "حقوق پرسنل به تفکیک دپارتمان"
+        x: "دپارتمان"
+        y: "حقوق"
+        style:
+          color: "#f57c00"
+          width: 7
+          height: 4
+        xlabel: "دپارتمان"
+        ylabel: "حقوق (تومان)"
+        show_values: true

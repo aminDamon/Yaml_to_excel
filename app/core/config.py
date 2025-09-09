@@ -8,16 +8,16 @@ class Settings(BaseSettings):
     secret_key: str = "your-secret-key-here"
     
     # Database
-    database_url: str = "postgresql+psycopg2://postgres:postgres@db:5432/fastapi_db"
+    database_url: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/fastapi_db"
     
     # Redis
-    redis_url: str = "redis://redis:6379/0"
-    redis_host: str = "redis"
+    redis_url: str = "redis://localhost:6379/0"
+    redis_host: str = "localhost"
     redis_port: int = 6379
     
     # Celery
-    celery_broker_url: str = "redis://redis:6379/1"
-    celery_result_backend: str = "redis://redis:6379/2"
+    celery_broker_url: str = "redis://localhost:6379/1"
+    celery_result_backend: str = "redis://localhost:6379/2"
     
     # Logging
     log_level: str = "INFO"

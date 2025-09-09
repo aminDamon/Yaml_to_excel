@@ -4,14 +4,18 @@
 from openpyxl.styles import Font, PatternFill, Border, Side, Alignment
 from openpyxl.utils import get_column_letter
 from typing import Dict, Any
-from .config import Config
+from app.core.app_config import Config
 
 class ExcelFormatter:
     """کلاس فرمت‌کننده Excel"""
     
     def __init__(self, settings: Dict[str, Any]):
         self.settings = settings
-        self.colors = Config.DEFAULT_COLORS
+        # داینامیک کردن رنگ‌ها بر اساس settings
+        self.colors = Config.DEFAULT_COLORS.copy()
+        for key in self.colors:
+            if key in self.settings:
+                self.colors[key] = self.settings[key]
         self.language = settings.get('language', 'en')
         self.rtl = settings.get('rtl', False)
     
@@ -19,8 +23,8 @@ class ExcelFormatter:
         """اعمال فرمت header"""
         cell.value = text
         cell.font = Font(
-            name=self.settings['font_family'],
-            size=size or self.settings['header_font_size'],
+            name=self.settings.get('header_font_family', self.settings['font_family']),
+            size=size or self.settings.get('header_font_size', 20),
             bold=True,
             color=self.colors['header_text']
         )
@@ -102,11 +106,67 @@ class ExcelFormatter:
                 fill_type="solid"
             )
     
-    def set_column_width(self, worksheet, column_index: int, width: int):
+    def apply_theme(self, cell, theme: dict = None, gradient: bool = False):
+        """اعمال تم رنگی یا گرادینت به سلول"""
+        if theme and 'bg_color' in theme:
+            # openpyxl does not support gradient fill for cells, fallback to solid
+            cell.fill = PatternFill(
+                start_color=theme['bg_color'],
+                end_color=theme['bg_color'],
+                fill_type="solid"
+            )
+    
+    def get_column_width(self, col_name: str) -> int:
+        # مقدار خاص برای هر ستون
+        if 'column_widths' in self.settings and col_name in self.settings['column_widths']:
+            return self.settings['column_widths'][col_name]
+        # مقدار پیش‌فرض
+        width = self.settings.get('default_column_width', 18)
+        # min/max
+        width = max(width, self.settings.get('min_column_width', 5))
+        width = min(width, self.settings.get('max_column_width', 60))
+        return width
+
+    def get_row_height(self, row_index: int, value: str = None, col_widths: list = None) -> int:
+        # مقدار خاص برای هر ردیف
+        if 'row_heights' in self.settings and row_index in self.settings['row_heights']:
+            return self.settings['row_heights'][row_index]
+        base = self.settings.get('default_row_height', 25)
+        min_h = self.settings.get('min_row_height', 12)
+        max_h = self.settings.get('max_row_height', 80)
+        if value and isinstance(value, list) and col_widths:
+            # value: لیست مقادیر هر سلول ردیف، col_widths: لیست عرض هر ستون
+            max_lines = 1
+            for v, w in zip(value, col_widths):
+                if not isinstance(v, str):
+                    v = str(v) if v is not None else ''
+                lines = 0
+                for part in v.split('\n'):
+                    # هر واحد عرض تقریباً معادل یک کاراکتر
+                    width = max(int(w), 1)
+                    lines += max(1, (len(part) // width) + (1 if len(part) % width else 0))
+                max_lines = max(max_lines, lines)
+            height = base + (max_lines - 1) * 18
+        elif value and isinstance(value, str):
+            num_lines = value.count('\n') + 1
+            if len(value) > 60:
+                num_lines = max(num_lines, len(value) // 30)
+            height = base + (num_lines - 1) * 18
+        else:
+            height = base
+        height = max(height, min_h)
+        height = min(height, max_h)
+        return height
+    
+    def set_column_width(self, worksheet, column_index: int, width: int = None, col_name: str = None):
         """تنظیم عرض ستون"""
         col_letter = get_column_letter(column_index)
-        worksheet.column_dimensions[col_letter].width = width
-    
-    def set_row_height(self, worksheet, row_index: int, height: int):
+        if width is None and col_name:
+            width = self.get_column_width(col_name)
+        worksheet.column_dimensions[col_letter].width = width or 18
+
+    def set_row_height(self, worksheet, row_index: int, height: int = None, value: str = None, col_widths: list = None):
         """تنظیم ارتفاع ردیف"""
+        if height is None:
+            height = self.get_row_height(row_index, value, col_widths)
         worksheet.row_dimensions[row_index].height = height 

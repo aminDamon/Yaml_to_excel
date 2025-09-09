@@ -5,7 +5,7 @@ import pandas as pd
 from openpyxl.chart import BarChart, PieChart, Reference
 from openpyxl.utils import get_column_letter
 from typing import Dict, Any
-from .utils import DataProcessor
+from .data_processor import DataProcessor
 
 class ChartGenerator:
     """کلاس تولید نمودار"""

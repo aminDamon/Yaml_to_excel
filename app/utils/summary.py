@@ -4,8 +4,8 @@
 import pandas as pd
 from openpyxl.styles import Font, PatternFill, Border, Side, Alignment
 from typing import Dict, Any, List
-from .config import Config
-from .formatters import ExcelFormatter
+from app.core.app_config import Config
+from app.utils.formatters import ExcelFormatter
 
 class SummaryGenerator:
     """کلاس تولید خلاصه"""
