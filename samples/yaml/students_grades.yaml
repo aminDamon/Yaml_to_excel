@@ -1,0 +1,26 @@
+settings:
+  font_family: "B Nazanin"
+  rtl: true
+  language: "fa"
+
+data:
+  - student_id: "ST-9901"
+    name: "مریم حسینی"
+    math: 18.5
+    physics: 17
+    chemistry: 19
+    average: 18.16
+    
+  - student_id: "ST-9902"
+    name: "امید ناصری"
+    math: 15
+    physics: 16.5
+    chemistry: 14
+    average: 15.16
+    
+  - student_id: "ST-9903"
+    name: "کیانا راد"
+    math: 20
+    physics: 19.5
+    chemistry: 20
+    average: 19.83

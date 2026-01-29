@@ -5,7 +5,7 @@ class Settings(BaseSettings):
     # Application
     app_name: str = "AI-Ready Excel Exporter"
     debug: bool = False
-    secret_key: str = "your-secret-key-here"
+    secret_key: str = "CHANGE_THIS_IN_PRODUCTION"
     
     # Database
     database_url: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/fastapi_db"

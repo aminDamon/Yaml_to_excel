@@ -2,7 +2,7 @@
 ماژول نمودارها
 """
 import pandas as pd
-from openpyxl.chart import BarChart, PieChart, Reference
+from openpyxl.chart import BarChart, PieChart, DoughnutChart, Reference
 from openpyxl.utils import get_column_letter
 from typing import Dict, Any
 from .data_processor import DataProcessor
@@ -40,8 +40,9 @@ class ChartGenerator:
         self.ws[f'{chr(ord(col)+1)}{start_row + 2}'] = expense
         
         # ایجاد نمودار
-        chart = PieChart()
+        chart = DoughnutChart()  # استفاده از Donut به جای Pie ساده
         chart.title = DataProcessor.get_chart_title('income_expense', self.language)
+        chart.style = 10  # استایل زیباتر
         chart.height = 12
         chart.width = 15
         
@@ -75,6 +76,8 @@ class ChartGenerator:
         
         # ایجاد نمودار
         chart = BarChart()
+        chart.style = 10  # استایل زیباتر
+        chart.type = "col"  # ستونی
         chart.title = DataProcessor.get_chart_title('department', self.language)
         
         if self.rtl:
@@ -102,6 +105,7 @@ class ChartGenerator:
             return
         
         chart = BarChart()
+        chart.style = 10
         chart.title = DataProcessor.get_chart_title('age', self.language)
         
         if self.rtl:

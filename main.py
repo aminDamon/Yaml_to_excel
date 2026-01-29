@@ -5,6 +5,7 @@ from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
+from fastapi.concurrency import run_in_threadpool
 import yaml
 import logging
 import time
@@ -90,25 +91,33 @@ def get_system_stats():
 async def yaml_to_excel(file: UploadFile = File(...)):
     """تبدیل فایل YAML به Excel حرفه‌ای"""
     try:
-        # 1. اعتبارسنجی امنیتی فایل
-        is_valid, validation_message, validation_details = security_validator.validate_upload_file(file)
+        # 1. خواندن محتوای فایل به صورت Async (فقط یک بار)
+        content = await file.read()
+        
+        # 2. اعتبارسنجی امنیتی فایل (در Thread جداگانه)
+        is_valid, validation_message, validation_details = await run_in_threadpool(
+            security_validator.validate_file_data, 
+            content, 
+            file.filename, 
+            file.content_type
+        )
+        
         if not is_valid:
             logger.warning(f"فایل نامعتبر: {validation_message}")
             raise FileValidationError(validation_message)
         
         logger.info(f"فایل معتبر است: {validation_details['filename']}")
         
-        # 2. خواندن محتوای فایل
-        content = await file.read()
-        data = yaml.safe_load(content)
+        # 3. پارس کردن YAML (در Thread جداگانه)
+        data = await run_in_threadpool(yaml.safe_load, content)
         
-        # 3. اعتبارسنجی ساختار داده
+        # 4. اعتبارسنجی ساختار داده
         if not data:
             raise YAMLParseError("فایل YAML خالی است")
         
-        # 4. ایجاد Excel
+        # 5. ایجاد Excel (در Thread جداگانه)
         generator = ExcelGenerator()
-        file_path = generator.create_excel(data)
+        file_path = await run_in_threadpool(generator.create_excel, data)
         
         logger.info(f"فایل Excel با موفقیت ایجاد شد: {file_path}")
         

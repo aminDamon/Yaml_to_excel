@@ -1,0 +1,24 @@
+settings:
+  font_family: "Tahoma"
+  rtl: false
+  language: "en"
+  theme: "green_dark"
+
+data:
+  - month: "January"
+    revenue: 15000
+    expenses: 8000
+    profit: 7000
+    growth: 5.2
+    
+  - month: "February"
+    revenue: 18000
+    expenses: 8500
+    profit: 9500
+    growth: 35.7
+    
+  - month: "March"
+    revenue: 16500
+    expenses: 9000
+    profit: 7500
+    growth: -21.0

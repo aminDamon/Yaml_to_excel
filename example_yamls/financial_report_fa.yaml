@@ -1,0 +1,51 @@
+---
+settings:
+  title: "گزارش عملکرد مالی شرکت"
+  subtitle: "سه ماهه چهارم سال ۱۴۰۳"
+  date: "1403/10/06"
+  font_family: "B Nazanin"
+  header_bg: "1F4E79"  # Dark Blue
+  theme: "blue"
+  rtl: true
+  currency: "IRR"
+
+data:
+  - id: 101
+    date: "1403/10/01"
+    description: "فروش محصول نرم‌افزار حسابداری"
+    category: "Income"
+    department: "Sales"
+    amount: 150000000
+    status: "Completed"
+
+  - id: 102
+    date: "1403/10/02"
+    description: "خرید سرور جدید"
+    category: "Expense"
+    department: "IT"
+    amount: -45000000
+    status: "Completed"
+
+  - id: 103
+    date: "1403/10/03"
+    description: "هزینه تبلیغات اینستاگرام"
+    category: "Expense"
+    department: "Marketing"
+    amount: -12000000
+    status: "Pending"
+
+  - id: 104
+    date: "1403/10/04"
+    description: "قرارداد پشتیبانی شرکت الف"
+    category: "Income"
+    department: "Support"
+    amount: 35000000
+    status: "Completed"
+
+  - id: 105
+    date: "1403/10/05"
+    description: "حقوق پرسنل فنی"
+    category: "Expense"
+    department: "HR"
+    amount: -85000000
+    status: "Processed"

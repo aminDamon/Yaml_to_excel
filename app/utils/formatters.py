@@ -33,6 +33,10 @@ class ExcelFormatter:
             end_color=self.colors['header_bg'],
             fill_type="solid"
         )
+        # بوردر ضخیم زیر هدر
+        cell.border = Border(
+            bottom=Side(style='thick', color='FFFFFF')
+        )
         
         if self.rtl:
             cell.alignment = Alignment(horizontal='right', vertical='center')
@@ -69,7 +73,9 @@ class ExcelFormatter:
             cell.alignment = Alignment(horizontal='center', vertical='center', wrap_text=True)
         
         # رنگ‌بندی مبالغ
+        # رنگ‌بندی و فرمت مبالغ
         if is_amount and isinstance(value, (int, float)):
+            cell.number_format = '#,##0'  # جداکننده هزارگان
             if value > 0:
                 cell.font = Font(
                     name=self.settings['font_family'],
@@ -88,14 +94,20 @@ class ExcelFormatter:
                 size=self.settings['data_font_size']
             )
     
-    def apply_border(self, cell, style: str = 'thin'):
-        """اعمال border"""
-        cell.border = Border(
-            left=Side(style=style, color=self.colors['border']),
-            right=Side(style=style, color=self.colors['border']),
-            top=Side(style=style, color=self.colors['border']),
-            bottom=Side(style=style, color=self.colors['border'])
-        )
+    def apply_border(self, cell, style: str = 'thin', side: str = 'horizontal'):
+        """اعمال border مدرن - فقط خطوط افقی برای داده‌ها"""
+        if side == 'all':
+            cell.border = Border(
+                left=Side(style=style, color=self.colors['border']),
+                right=Side(style=style, color=self.colors['border']),
+                top=Side(style=style, color=self.colors['border']),
+                bottom=Side(style=style, color=self.colors['border'])
+            )
+        else:
+            # پیش‌فرض: فقط خط پایین ملایم برای ردیف‌ها
+            cell.border = Border(
+                bottom=Side(style='thin', color=self.colors['border'])
+            )
     
     def apply_alternate_row_color(self, cell, row_index: int):
         """اعمال رنگ متناوب ردیف"""

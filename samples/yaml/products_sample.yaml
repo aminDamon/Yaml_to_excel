@@ -1,0 +1,29 @@
+settings:
+  font_family: "B Nazanin"
+  header_font_size: 14
+  data_font_size: 11
+  rtl: true
+  language: "fa"
+  theme: "blue_medium"
+
+data:
+  - id: 101
+    product: "لپ‌تاپ ایسوس"
+    category: "الکترونیک"
+    price: 35000000
+    quantity: 5
+    status: "موجود"
+  
+  - id: 102
+    product: "گوشی سامسونگ"
+    category: "موبایل"
+    price: 15000000
+    quantity: 12
+    status: "موجود"
+    
+  - id: 103
+    product: "هدفون سونی"
+    category: "لوازم جانبی"
+    price: 3500000
+    quantity: 0
+    status: "ناموجود"

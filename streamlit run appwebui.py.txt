@@ -1,3 +1,0 @@
-streamlit run app/webui.py
-
-uvicorn app.auth_api:app --reload

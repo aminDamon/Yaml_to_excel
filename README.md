@@ -1,202 +1,63 @@
-# Professional YAML to Excel Converter
+# 📊 Professional YAML to Excel Converter
 
-یک سرویس FastAPI حرفه‌ای برای تبدیل فایل‌های YAML به گزارش‌های Excel با نمودارها و فرمت‌بندی پیشرفته.
+A high-performance, secure, and modular API service built with **FastAPI** to convert YAML data files into professional Excel reports. This service features automatic chart generation, financial and HR analytics, RTL support, and a robust security layer.
 
-## 🏗️ ساختار پروژه (معماری ماژولار)
+## 🚀 Key Features
 
-```
-├── app/                    # پکیج اصلی
-│   ├── __init__.py        # فایل پکیج
-│   ├── config.py          # تنظیمات مرکزی
-│   ├── utils.py           # ابزارهای کمکی
-│   ├── formatters.py      # فرمت‌کننده‌های Excel
-│   ├── charts.py          # تولید نمودارها
-│   ├── summary.py         # خلاصه و آمار
-│   └── excel_generator.py # کلاس اصلی تولید Excel
-├── main.py                # نقطه ورود FastAPI
-├── requirements.txt       # وابستگی‌ها
-└── *.yaml                 # فایل‌های نمونه
-```
+- **Professional Excel Reports**: Auto-formatting, styling, and multi-level headers.
+- **Smart Analytics**: Built-in support for Financial and HR data analysis.
+- **Dynamic Charts**: Automatically geneates charts based on data types (e.g., Income vs Expense, Department Performance).
+- **High Performance**: Asynchronous file processing and thread-pool management for non-blocking I/O.
+- **Security First**: SQLite-based duplicate file detection, secure parsing, and validation.
+- **RTL Support**: Full support for Right-to-Left languages (Persian/Arabic).
 
-## ✨ ویژگی‌ها
+## 🛠️ Tech Stack
 
-### 🎨 **طراحی حرفه‌ای**
-- فرمت‌بندی مدرن و زیبا
-- رنگ‌بندی هوشمند
-- نمودارهای تعاملی
-- Layout ریسپانسیو
+- **Framework**: FastAPI (Python 3.9+)
+- **Data Processing**: Pandas, OpenPyXL
+- **Parsing**: PyYAML
+- **Security**: SQLite, Hashlib
+- **Logging**: Structlog
 
-### 🌐 **پشتیبانی چندزبانه**
-- فارسی (RTL)
-- انگلیسی (LTR)
-- فونت‌های سفارشی
+## 📋 Prerequisites
 
-### 📊 **تحلیل داده**
-- تشخیص خودکار نوع داده
-- نمودارهای مناسب
-- آمار و خلاصه
-- رنگ‌بندی مبالغ مالی
+- Python 3.8 or higher
+- pip (Python Package Manager)
 
-### ⚙️ **قابلیت تنظیم**
-- فونت سفارشی
-- اندازه فونت
-- جهت متن (RTL/LTR)
-- زبان
+## 🏃‍♂️ Quick Start
 
-## 🚀 نصب و اجرا
+### 1. Install Dependencies
 
-### 1. نصب وابستگی‌ها
 ```bash
 pip install -r requirements.txt
 ```
 
-### 2. اجرای سرور
+### 2. Run the Server
+
+**Option A: Simple Run (Production-like)**
 ```bash
-uvicorn main:app --reload --host 0.0.0.0 --port 8000
+python main.py
 ```
 
-### 3. دسترسی به API
-- **Swagger UI:** http://localhost:8000/docs
-- **ReDoc:** http://localhost:8000/redoc
-
-## 📝 نحوه استفاده
-
-### ساختار YAML
-
-#### ساختار ساده:
-```yaml
-- name: "علی رضایی"
-  age: 30
-  salary: 8500000
-  department: "مهندسی"
+**Option B: Development Mode (Auto-reload)**
+```bash
+uvicorn main:app --reload
 ```
 
-#### ساختار با تنظیمات:
-```yaml
-settings:
-  font_family: "B Nazanin"
-  header_font_size: 20
-  data_font_size: 12
-  rtl: true
-  language: "fa"
+*The server will start at `http://127.0.0.1:8000`*
 
-data:
-  - transaction_id: "TXN-001"
-    amount: 15000000
-    department: "فروش"
-```
+### 3. API Documentation
 
-### API Endpoints
+Once running, access the interactive API documentation at:
+- **Swagger UI**: [http://localhost:8000/docs](http://localhost:8000/docs)
+- **ReDoc**: [http://localhost:8000/redoc](http://localhost:8000/redoc)
 
-#### POST `/yaml-to-excel`
-آپلود فایل YAML و دریافت فایل Excel
+## 🧪 How to Test
 
-**Request:**
-- `file`: فایل YAML
+1. Open `http://localhost:8000/docs`.
+2. Locate the `POST /yaml-to-excel` endpoint.
+3. Upload one of the sample YAML files provided in the `example_yamls` directory.
+4. Download the generated Professional Excel report.
 
-**Response:**
-- فایل Excel با فرمت `.xlsx`
-
-## 🧪 فایل‌های نمونه
-
-1. **`test_simple.yaml`** - ساختار ساده
-2. **`accounting_sample_rtl.yaml`** - داده‌های مالی با RTL
-3. **`hr_sample_rtl.yaml`** - داده‌های HR با RTL
-4. **`accounting_sample_english.yaml`** - داده‌های مالی انگلیسی
-
-## 🏛️ معماری ماژولار
-
-### `app/config.py`
-- تنظیمات مرکزی
-- رنگ‌ها
-- نام‌های ستون‌ها
-- عناوین
-
-### `app/utils.py`
-- پردازش داده
-- تشخیص نوع داده
-- ابزارهای کمکی
-
-### `app/formatters.py`
-- فرمت‌بندی Excel
-- استایل‌ها
-- Border و رنگ‌ها
-
-### `app/charts.py`
-- تولید نمودارها
-- نمودارهای مالی
-- نمودارهای HR
-
-### `app/summary.py`
-- خلاصه و آمار
-- آمار مالی
-- آمار HR
-
-### `app/excel_generator.py`
-- کلاس اصلی
-- هماهنگی ماژول‌ها
-- تولید نهایی
-
-## 🔧 تنظیمات
-
-### فونت‌های پشتیبانی شده:
-- **فارسی:** B Nazanin, Tahoma, Arial
-- **انگلیسی:** Calibri, Arial, Times New Roman
-
-### تنظیمات YAML:
-```yaml
-settings:
-  font_family: "B Nazanin"    # نوع فونت
-  header_font_size: 20        # اندازه فونت عنوان
-  data_font_size: 12          # اندازه فونت داده‌ها
-  rtl: true                   # راست به چپ
-  language: "fa"              # زبان
-```
-
-## 📊 انواع داده پشتیبانی شده
-
-### 1. داده‌های مالی
-- تشخیص خودکار بر اساس `amount` یا `transaction_id`
-- نمودار درآمد vs هزینه
-- نمودار عملکرد دپارتمان‌ها
-- رنگ‌بندی مبالغ مثبت/منفی
-
-### 2. داده‌های منابع انسانی
-- تشخیص خودکار بر اساس `age` و `salary`
-- نمودار توزیع سن
-- نمودار دپارتمان‌ها
-- آمار کارمندان
-
-### 3. داده‌های عمومی
-- فرمت‌بندی استاندارد
-- نمودارهای پایه
-- آمار کلی
-
-## 🎯 مزایای معماری ماژولار
-
-1. **قابلیت نگهداری:** کد تمیز و سازمان‌یافته
-2. **قابلیت توسعه:** اضافه کردن ویژگی‌های جدید آسان
-3. **قابلیت تست:** تست هر ماژول جداگانه
-4. **قابلیت استفاده مجدد:** ماژول‌ها مستقل
-5. **خوانایی:** کد قابل فهم و مستند
-
-## 🐛 عیب‌یابی
-
-### مشکلات رایج:
-
-1. **خطای فونت:** اطمینان از نصب فونت در سیستم
-2. **خطای YAML:** بررسی ساختار فایل YAML
-3. **خطای حافظه:** برای فایل‌های بزرگ
-
-### لاگ‌ها:
-- لاگ‌های مفصل در کنسول
-- اطلاعات پردازش داده
-- جزئیات خطاها
-
-## 📈 آینده پروژه
-
-- [ ] پشتیبانی از فرمت‌های دیگر (CSV, JSON)
-- [ ] نمودارهای پیشرفته‌تر
-- [ ] قالب‌های سفارشی
-- [ ] API برای تنظیمات پیشرفته
-- [ ] پشتیبانی از فونت‌های وب 
+---
+*Built for high-scale document processing workflows.*

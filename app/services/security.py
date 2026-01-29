@@ -8,6 +8,7 @@ from fastapi import UploadFile
 import yaml
 import logging
 from pathlib import Path
+import sqlite3
 
 logger = logging.getLogger(__name__)
 
@@ -38,16 +39,23 @@ class FileSecurityValidator:
     # حداکثر تعداد ستون (100)
     MAX_COLUMNS = 100
     
-    # کلمات کلیدی خطرناک
-    DANGEROUS_KEYWORDS = [
-        'exec', 'eval', 'import', 'os', 'sys', 'subprocess',
-        'open', 'file', 'read', 'write', 'delete', 'remove',
-        'shell', 'cmd', 'command', 'system', 'popen'
-    ]
+    def __init__(self, db_path: str = "file_hashes.db"):
+        self.db_path = db_path
+        self._init_db()
     
-    def __init__(self):
-        self.scanned_files = set()
-    
+    def _init_db(self):
+        """راه‌اندازی دیتابیس SQLite برای ذخیره هش‌ها"""
+        try:
+            with sqlite3.connect(self.db_path) as conn:
+                conn.execute("""
+                    CREATE TABLE IF NOT EXISTS file_hashes (
+                        hash TEXT PRIMARY KEY,
+                        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                    )
+                """)
+        except Exception as e:
+            logger.error(f"خطا در راه‌اندازی دیتابیس هش‌ها: {e}")
+
     def validate_file_extension(self, filename: str) -> bool:
         """اعتبارسنجی پسوند فایل"""
         if not filename:
@@ -86,12 +94,6 @@ class FileSecurityValidator:
         try:
             # بررسی encoding
             content_str = content.decode('utf-8')
-            
-            # بررسی کلمات کلیدی خطرناک
-            content_lower = content_str.lower()
-            for keyword in self.DANGEROUS_KEYWORDS:
-                if keyword in content_lower:
-                    return False, f"کلمه کلیدی خطرناک یافت شد: {keyword}"
             
             # بررسی ساختار YAML
             if self._is_yaml_content(content_str):
@@ -141,76 +143,81 @@ class FileSecurityValidator:
         return hashlib.sha256(content).hexdigest()
     
     def is_file_already_scanned(self, file_hash: str) -> bool:
-        """بررسی اینکه آیا فایل قبلاً اسکن شده یا نه"""
-        return file_hash in self.scanned_files
+        """بررسی اینکه آیا فایل قبلاً اسکن شده یا نه با استفاده از SQLite"""
+        try:
+            with sqlite3.connect(self.db_path) as conn:
+                cursor = conn.cursor()
+                cursor.execute("SELECT 1 FROM file_hashes WHERE hash = ?", (file_hash,))
+                return cursor.fetchone() is not None
+        except Exception as e:
+            logger.error(f"خطا در بررسی هش فایل: {e}")
+            return False
     
     def mark_file_as_scanned(self, file_hash: str):
-        """علامت‌گذاری فایل به عنوان اسکن شده"""
-        self.scanned_files.add(file_hash)
+        """علامت‌گذاری فایل به عنوان اسکن شده در دیتابیس"""
+        try:
+            with sqlite3.connect(self.db_path) as conn:
+                conn.execute("INSERT OR IGNORE INTO file_hashes (hash) VALUES (?)", (file_hash,))
+        except Exception as e:
+            logger.error(f"خطا در ذخیره هش فایل: {e}")
     
-    def validate_upload_file(self, file: UploadFile) -> Tuple[bool, str, Dict[str, Any]]:
-        """اعتبارسنجی کامل فایل آپلود شده"""
+    def validate_file_data(self, content: bytes, filename: str, content_type: str = None) -> Tuple[bool, str, Dict[str, Any]]:
+        """اعتبارسنجی داده‌های فایل (بدون خواندن مجدد)"""
         validation_details = {
-            "filename": file.filename,
-            "content_type": file.content_type,
-            "file_size": 0,
+            "filename": filename,
+            "content_type": content_type,
+            "file_size": len(content),
             "file_hash": None,
             "validation_checks": []
         }
         
         try:
             # 1. بررسی نام فایل
-            if not file.filename:
+            if not filename:
                 return False, "نام فایل مشخص نیست", validation_details
             
             validation_details["validation_checks"].append("filename_check: passed")
             
             # 2. بررسی پسوند فایل
-            if not self.validate_file_extension(file.filename):
+            if not self.validate_file_extension(filename):
                 return False, f"پسوند فایل مجاز نیست. پسوندهای مجاز: {', '.join(self.ALLOWED_EXTENSIONS)}", validation_details
             
             validation_details["validation_checks"].append("extension_check: passed")
             
-            # 3. خواندن محتوای فایل
-            content = file.file.read()
-            file.file.seek(0)  # بازگرداندن pointer به ابتدا
-            
-            validation_details["file_size"] = len(content)
-            
-            # 4. بررسی اندازه فایل
+            # 3. بررسی اندازه فایل
             if not self.validate_file_size(len(content)):
                 return False, f"اندازه فایل ({len(content)} bytes) بیش از حد مجاز ({self.MAX_FILE_SIZE} bytes) است", validation_details
             
             validation_details["validation_checks"].append("size_check: passed")
             
-            # 5. محاسبه hash
+            # 4. محاسبه hash
             file_hash = self.calculate_file_hash(content)
             validation_details["file_hash"] = file_hash
             
-            # 6. بررسی تکراری بودن فایل
-            if self.is_file_already_scanned(file_hash):
-                return False, "فایل قبلاً پردازش شده است", validation_details
+            # 5. بررسی تکراری بودن فایل (غیرفعال شده)
+            # if self.is_file_already_scanned(file_hash):
+            #     return False, "فایل قبلاً پردازش شده است", validation_details
             
-            validation_details["validation_checks"].append("duplicate_check: passed")
+            # validation_details["validation_checks"].append("duplicate_check: passed")
             
-            # 7. تشخیص نوع فایل
+            # 6. تشخیص نوع فایل
             detected_type = self.detect_file_type(content)
             validation_details["detected_type"] = detected_type
             
-            # 8. بررسی MIME type
-            if file.content_type and not self.validate_mime_type(file.content_type):
-                logger.warning(f"MIME type نامعتبر: {file.content_type}, تشخیص داده شده: {detected_type}")
+            # 7. بررسی MIME type
+            if content_type and not self.validate_mime_type(content_type):
+                logger.warning(f"MIME type نامعتبر: {content_type}, تشخیص داده شده: {detected_type}")
+            else:
+                validation_details["validation_checks"].append("mime_type_check: passed")
             
-            validation_details["validation_checks"].append("mime_type_check: passed")
-            
-            # 9. اعتبارسنجی محتوا
+            # 8. اعتبارسنجی محتوا
             is_valid_content, content_message = self.validate_file_content(content)
             if not is_valid_content:
                 return False, content_message, validation_details
             
             validation_details["validation_checks"].append("content_check: passed")
             
-            # 10. علامت‌گذاری فایل به عنوان اسکن شده
+            # 9. علامت‌گذاری فایل به عنوان اسکن شده
             self.mark_file_as_scanned(file_hash)
             
             return True, "فایل معتبر است", validation_details

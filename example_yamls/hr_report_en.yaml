@@ -1,0 +1,53 @@
+---
+settings:
+  title: "Employee Status Report"
+  language: "en"
+  theme: "green"
+  header_font_size: 16
+  data_font_size: 11
+
+data:
+  - employee_id: "EMP-001"
+    name: "Sarah Connor"
+    department: "Engineering"
+    position: "Senior DevOps"
+    age: 34
+    join_date: "2020-05-15"
+    salary: 85000
+    performance_score: 4.8
+
+  - employee_id: "EMP-002"
+    name: "John Doe"
+    department: "Marketing"
+    position: "Content Strategist"
+    age: 28
+    join_date: "2022-01-10"
+    salary: 55000
+    performance_score: 4.2
+
+  - employee_id: "EMP-003"
+    name: "Emily Blunt"
+    department: "Human Resources"
+    position: "HR Manager"
+    age: 41
+    join_date: "2018-11-01"
+    salary: 92000
+    performance_score: 4.9
+
+  - employee_id: "EMP-004"
+    name: "Michael Scott"
+    department: "Sales"
+    position: "Regional Manager"
+    age: 45
+    join_date: "2015-03-20"
+    salary: 78000
+    performance_score: 3.5
+
+  - employee_id: "EMP-005"
+    name: "Jim Halpert"
+    department: "Sales"
+    position: "Sales Representative"
+    age: 32
+    join_date: "2016-07-01"
+    salary: 62000
+    performance_score: 4.5

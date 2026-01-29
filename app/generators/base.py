@@ -24,10 +24,19 @@ class BaseExcelGenerator(ABC):
     """کلاس پایه برای تمام Excel Generator ها"""
     
     def __init__(self, settings: Optional[Dict[str, Any]] = None):
-        self.settings = settings or Config.DEFAULT_FONT_SETTINGS.copy()
+        # ترکیب تنظیمات ورودی با پیش‌فرض‌ها
+        defaults = Config.DEFAULT_FONT_SETTINGS.copy()
+        if settings:
+            defaults.update(settings)
+        self.settings = defaults
         self.wb = Workbook()
         self.ws_data = self.wb.active
         self.ws_data.title = "Data Report"
+        
+        # تنظیمات نمایش شیت
+        self.ws_data.sheet_view.rightToLeft = self.settings.get('rtl', False)
+        self.ws_data.sheet_view.showGridLines = False
+        
         self.formatter = ExcelFormatter(self.settings)
         self.chart_generator = ChartGenerator(self.ws_data, self.settings)
         self.summary_generator = SummaryGenerator(self.settings)
@@ -137,7 +146,8 @@ class BaseExcelGenerator(ABC):
             else:
                 cell.value = ""
             
-            formatter.apply_border(cell)
+            # برای ردیف مجموع، بوردر کامل می‌ذاریم تا برجسته بشه
+            formatter.apply_border(cell, style='medium', side='all')
         
         formatter.set_row_height(self.ws_data, total_row, 30)
     
@@ -156,20 +166,28 @@ class BaseExcelGenerator(ABC):
             formatter.set_row_height(self.ws_data, row, None, values, col_widths)
     
     def _add_charts(self, df: pd.DataFrame, data_type: str, chart_generator: ChartGenerator):
-        """اضافه کردن نمودارهای مشترک"""
-        data_end_row = len(df) + 4
-        chart_start_row = data_end_row + 3
+        """اضافه کردن نمودارهای مشترک با جایگذاری هوشمند"""
+        # شروع نمودارها چند ردیف پایین‌تر از جدول
+        chart_start_row = len(df) + 8 
+        
+        # پیدا کردن اولین ستون خالی بعد از داده‌ها (با فاصله ایمن)
+        # اگر داده‌ها کم‌عرض باشن، از ستون E شروع می‌کنیم، وگرنه از انتهای داده‌ها + 2
+        safe_start_col_idx = max(5, len(df.columns) + 2)
+        
+        col_1 = get_column_letter(safe_start_col_idx)      # نمودار اول
+        col_2 = get_column_letter(safe_start_col_idx + 10) # نمودار دوم (10 ستون جلوتر)
         
         if data_type == 'financial':
             if 'amount' in df.columns:
-                chart_generator.add_income_expense_chart(df, chart_start_row, 'A')
+                chart_generator.add_income_expense_chart(df, chart_start_row, col_1)
             if 'department' in df.columns:
-                chart_generator.add_department_chart(df, chart_start_row, 'F')
+                chart_generator.add_department_chart(df, chart_start_row, col_2)
+                
         elif data_type == 'hr':
             if 'age' in df.columns and len(df) > 1:
-                chart_generator.add_age_chart(df, chart_start_row, 'A')
+                chart_generator.add_age_chart(df, chart_start_row, col_1)
             if 'department' in df.columns:
-                chart_generator.add_department_chart(df, chart_start_row, 'F')
+                chart_generator.add_department_chart(df, chart_start_row, col_2)
     
     def _save_file(self) -> str:
         """ذخیره فایل مشترک"""
